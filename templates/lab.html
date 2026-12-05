@@ -1,0 +1,108 @@
+<!-- DATA LAB -->
+<section id="lab" style="display:none">
+  <div class="card p-4 mb-3">
+    <div id="dz" class="dropzone">
+      <div class="fw-semibold mb-1">Drop a data file here, or <label class="btn btn-g btn-sm mb-0 ms-1">Choose file<input id="lab-file" type="file" hidden accept=".csv,.tsv,.txt,.xlsx,.xlsm"></label></div>
+      <div class="small text-muted">CSV, TSV, TXT or XLSX (up to 300 MB). Delimiters, encodings and date formats are detected automatically. Big files stay on the server and are shown one page at a time.</div>
+    </div>
+    <div class="progress mt-3" id="lab-prog" style="display:none;height:8px"><div class="progress-bar bg-success" style="width:0%"></div></div>
+    <div id="lab-status" class="small mt-2 text-muted"></div>
+    <div id="lab-err" class="small mt-2 text-danger"></div>
+    <div id="lab-recent" class="small mt-2"></div>
+  </div>
+
+  <div id="lab-main" style="display:none">
+    <div class="card p-3 mb-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div><h6 class="mb-1" id="lab-name"></h6><div class="small text-muted" id="lab-meta"></div></div>
+        <div class="d-flex gap-2 align-items-center">
+          <select id="lab-sheet" class="form-select form-select-sm w-auto" style="display:none"></select>
+          <button class="btn btn-sm btn-outline-danger" id="lab-del">Remove file</button>
+        </div>
+      </div>
+      <div id="lab-time" class="small mt-2"></div>
+      <div id="lab-amb" class="alert alert-warning small py-2 mt-2 mb-0" style="display:none"></div>
+    </div>
+
+    <ul class="nav nav-pills mb-3" id="lab-tabs">
+      <li class="nav-item"><a class="nav-link active" href="#" data-p="table">Table</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" data-p="stats">Statistics</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" data-p="chart">Chart</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" data-p="tasks">Tasks</a></li>
+    </ul>
+
+    <!-- TABLE -->
+    <div id="lab-p-table" class="card p-3">
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-md-3"><label class="form-label small mb-1">Search</label><input id="lab-search" class="form-control form-control-sm" placeholder="text or date, e.g. 2024-03-01"></div>
+        <div class="col-md-2" id="lab-dwrap"><label class="form-label small mb-1">Date column</label><select id="lab-dcol" class="form-select form-select-sm"></select></div>
+        <div class="col-md-2" id="lab-fwrap"><label class="form-label small mb-1">From</label><input id="lab-from" type="datetime-local" class="form-control form-control-sm"></div>
+        <div class="col-md-2" id="lab-twrap"><label class="form-label small mb-1">To</label><input id="lab-to" type="datetime-local" class="form-control form-control-sm"></div>
+        <div class="col-md-3 d-flex gap-2 justify-content-md-end flex-wrap">
+          <details class="colpick"><summary class="btn btn-sm btn-outline-secondary">Columns</summary><div id="lab-cols" class="colbox"></div></details>
+          <button class="btn btn-sm btn-outline-success" id="lab-xcsv">CSV</button>
+          <button class="btn btn-sm btn-outline-success" id="lab-xxlsx">XLSX</button>
+        </div>
+      </div>
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-auto"><label class="form-label small mb-1">Filter</label><select id="f-col" class="form-select form-select-sm"></select></div>
+        <div class="col-auto"><select id="f-op" class="form-select form-select-sm"></select></div>
+        <div class="col-auto"><input id="f-val" class="form-control form-control-sm" placeholder="value"></div>
+        <div class="col-auto"><button class="btn btn-sm btn-g" id="f-add">Add filter</button></div>
+        <div class="col"><div id="lab-chips" class="d-flex flex-wrap gap-1"></div></div>
+        <div class="col-auto"><button class="btn btn-sm btn-link" id="lab-reset">Reset view</button></div>
+      </div>
+      <div class="small text-muted mb-2" id="lab-count"></div>
+      <div class="lab-table"><table class="table table-sm table-hover mb-0"><thead id="lab-th"></thead><tbody id="lab-tb"></tbody></table></div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center mt-2 gap-2">
+        <div class="small text-muted">Click a column header to sort (ascending, descending, off). Shift-click adds a second sort column.</div>
+        <div class="d-flex align-items-center gap-2">
+          <select id="lab-size" class="form-select form-select-sm w-auto"><option>25</option><option selected>50</option><option>100</option><option>200</option><option>500</option></select>
+          <button class="btn btn-sm btn-outline-secondary" id="pg-first">«</button><button class="btn btn-sm btn-outline-secondary" id="pg-prev">‹</button>
+          <span class="small">page <input id="pg-num" type="number" min="1" class="form-control form-control-sm d-inline-block" style="width:80px"> of <span id="pg-n">1</span></span>
+          <button class="btn btn-sm btn-outline-secondary" id="pg-next">›</button><button class="btn btn-sm btn-outline-secondary" id="pg-last">»</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div id="lab-p-stats" class="card p-3" style="display:none"><div class="table-responsive"><table class="table table-sm mb-0" id="lab-stats"></table></div></div>
+
+    <!-- CHART -->
+    <div id="lab-p-chart" class="card p-3" style="display:none">
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-md-2"><label class="form-label small mb-1">X axis</label><select id="c-x" class="form-select form-select-sm"></select></div>
+        <div class="col-md-3"><label class="form-label small mb-1">Y (numeric columns)</label><div id="c-y" class="colbox2"></div></div>
+        <div class="col-md-2"><label class="form-label small mb-1">Group time by</label><select id="c-res" class="form-select form-select-sm">
+          <option value="auto">Auto (fit ≤ 2000 points)</option><option value="none">Raw</option><option value="hour">Hour</option><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option><option value="quarter">Quarter</option><option value="year">Year</option></select></div>
+        <div class="col-md-2"><label class="form-label small mb-1">Aggregate</label><select id="c-agg" class="form-select form-select-sm"><option>mean</option><option>sum</option><option>min</option><option>max</option><option>median</option></select></div>
+        <div class="col-md-3 d-flex gap-2 flex-wrap"><button class="btn btn-sm btn-g" id="c-plot">Plot</button><button class="btn btn-sm btn-outline-success" id="c-export">Export plotted data</button></div>
+      </div>
+      <div class="form-check small mb-2"><input class="form-check-input" type="checkbox" id="c-norm"><label class="form-check-label" for="c-norm">Scale each series to 0–100 % so different units can be compared</label></div>
+      <div class="small text-muted mb-1" id="c-note">The chart uses the same filters and date range as the Table tab.</div>
+      <canvas id="lab-chart" height="150"></canvas>
+    </div>
+
+    <!-- TASKS -->
+    <div id="lab-p-tasks" style="display:none">
+      <div class="card p-3 mb-3"><h6>Add date parts</h6>
+        <p class="small text-muted">Adds year, month, day, hour, weekday and ISO week columns from a date column, so you can sort, filter or group by them.</p>
+        <div class="d-flex gap-2 flex-wrap align-items-center"><select id="t-dp-col" class="form-select form-select-sm w-auto"></select><button class="btn btn-sm btn-g" id="t-dp">Add columns</button><span class="small" id="t-dp-msg"></span></div>
+      </div>
+      <div class="card p-3"><h6>Use grid data as the hourly carbon profile in the scheduler</h6>
+        <p class="small text-muted mb-2">For a file with demand, wind, solar and total generation (like the India grid dataset). For each hour of the day the app averages the non-wind/solar share of generation, <code>1 − (wind + solar) / total</code>, and scales it so its average is 1. The scheduler multiplies the real annual carbon intensity of the region by this profile, replacing the assumed daily curve. Timestamps are treated as local time of the region. Only wind and solar are counted as clean, so hydro and nuclear are not credited: the shape is a proxy, not measured carbon intensity.</p>
+        <div class="row g-2 align-items-end">
+          <div class="col-md-2"><label class="form-label small mb-1">Date column</label><select id="t-cp-d" class="form-select form-select-sm"></select></div>
+          <div class="col-md-2"><label class="form-label small mb-1">Wind</label><select id="t-cp-w" class="form-select form-select-sm"></select></div>
+          <div class="col-md-2"><label class="form-label small mb-1">Solar</label><select id="t-cp-s" class="form-select form-select-sm"></select></div>
+          <div class="col-md-2"><label class="form-label small mb-1">Total generation</label><select id="t-cp-t" class="form-select form-select-sm"></select></div>
+          <div class="col-md-2"><label class="form-label small mb-1">Region</label><select id="t-cp-r" class="form-select form-select-sm"></select></div>
+          <div class="col-md-2 d-flex gap-2"><button class="btn btn-sm btn-outline-success" id="t-cp-prev">Preview</button><button class="btn btn-sm btn-g" id="t-cp-apply">Apply</button></div>
+        </div>
+        <div class="small mt-2" id="t-cp-msg"></div>
+        <canvas id="t-cp-chart" height="120" class="mt-2" style="display:none"></canvas>
+        <div id="t-cp-active" class="small mt-2"></div>
+      </div>
+    </div>
+  </div>
+</section>

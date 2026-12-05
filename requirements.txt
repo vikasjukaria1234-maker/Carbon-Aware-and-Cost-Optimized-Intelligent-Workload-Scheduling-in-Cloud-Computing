@@ -1,0 +1,7 @@
+flask
+numpy
+simpy
+pandas
+openpyxl
+scipy
+matplotlib

@@ -1,0 +1,67 @@
+country,year,gco2_per_kwh
+Germany,2015,503.590
+Germany,2016,498.300
+Germany,2017,469.710
+Germany,2018,454.550
+Germany,2019,392.510
+Germany,2020,355.610
+Germany,2021,394.640
+Germany,2022,419.740
+Germany,2023,362.920
+Germany,2024,336.380
+Germany,2025,329.650
+India,2015,750.630
+India,2016,751.870
+India,2017,743.090
+India,2018,737.720
+India,2019,722.660
+India,2020,709.060
+India,2021,715.340
+India,2022,705.750
+India,2023,713.360
+India,2024,705.400
+India,2025,670.130
+Ireland,2015,439.280
+Ireland,2016,442.570
+Ireland,2017,404.030
+Ireland,2018,362.440
+Ireland,2019,311.950
+Ireland,2020,291.050
+Ireland,2021,351.920
+Ireland,2022,330.870
+Ireland,2023,282.410
+Ireland,2024,270.910
+Ireland,2025,256.540
+Singapore,2015,506.960
+Singapore,2016,506.490
+Singapore,2017,507.270
+Singapore,2018,507.080
+Singapore,2019,506.100
+Singapore,2020,504.620
+Singapore,2021,506.180
+Singapore,2022,504.220
+Singapore,2023,500.870
+Singapore,2024,498.740
+Singapore,2025,497.090
+Sweden,2015,40.860
+Sweden,2016,42.980
+Sweden,2017,42.500
+Sweden,2018,42.730
+Sweden,2019,42.340
+Sweden,2020,38.710
+Sweden,2021,41.740
+Sweden,2022,41.030
+Sweden,2023,38.420
+Sweden,2024,34.910
+Sweden,2025,35.260
+United States,2015,504.900
+United States,2016,483.350
+United States,2017,469.020
+United States,2018,462.610
+United States,2019,439.450
+United States,2020,411.730
+United States,2021,423.780
+United States,2022,410.390
+United States,2023,392.890
+United States,2024,383.780
+United States,2025,384.400

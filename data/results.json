@@ -1,0 +1,3282 @@
+{
+ "seeds": 20,
+ "default_weights": [
+  0.4,
+  0.4,
+  0.2
+ ],
+ "norm": "ref",
+ "config": {
+  "n_jobs": 300,
+  "window_h": 48,
+  "slack_k": 2.0,
+  "flex": 0.5
+ },
+ "carbon_profile_regions": [],
+ "main": {
+  "perf_first": {
+   "cost": [
+    191.772,
+    33.348
+   ],
+   "carbon_kg": [
+    10.018,
+    0.8
+   ],
+   "avg_wait_h": [
+    0.015,
+    0.021
+   ],
+   "avg_turnaround_h": [
+    2.852,
+    0.359
+   ],
+   "unschedulable": [
+    0.1,
+    0.3
+   ],
+   "utilization_pct": [
+    19.91,
+    2.741
+   ],
+   "common_jobs": [
+    281.6,
+    9.594
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 80.2,
+    "Dublin (Ireland)": 18.9,
+    "Stockholm (Sweden)": 0.9
+   },
+   "cost_red_vs_first_fit": [
+    -12.023,
+    6.122
+   ],
+   "carbon_red_vs_first_fit": [
+    6.047,
+    1.33
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+  },
+  "first_fit": {
+   "cost": [
+    172.787,
+    37.015
+   ],
+   "carbon_kg": [
+    10.663,
+    0.84
+   ],
+   "avg_wait_h": [
+    0.045,
+    0.036
+   ],
+   "avg_turnaround_h": [
+    2.883,
+    0.375
+   ],
+   "unschedulable": [
+    0.8,
+    1.631
+   ],
+   "utilization_pct": [
+    19.865,
+    2.719
+   ],
+   "common_jobs": [
+    281.6,
+    9.594
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 88.4,
+    "Dublin (Ireland)": 11.5,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_perf_first": [
+    10.462,
+    4.964
+   ],
+   "carbon_red_vs_perf_first": [
+    -6.457,
+    1.514
+   ],
+   "carbon_lower_seeds_vs_perf_first": 0,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  },
+  "cost_only": {
+   "cost": [
+    118.934,
+    13.373
+   ],
+   "carbon_kg": [
+    9.598,
+    0.971
+   ],
+   "avg_wait_h": [
+    3.48,
+    0.773
+   ],
+   "avg_turnaround_h": [
+    6.317,
+    1.09
+   ],
+   "unschedulable": [
+    17.6,
+    9.573
+   ],
+   "utilization_pct": [
+    15.265,
+    2.608
+   ],
+   "common_jobs": [
+    281.6,
+    9.594
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 83.5,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 16.5
+   },
+   "cost_red_vs_first_fit": [
+    29.462,
+    8.626
+   ],
+   "carbon_red_vs_first_fit": [
+    10.073,
+    4.118
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    37.175,
+    5.359
+   ],
+   "carbon_red_vs_perf_first": [
+    4.262,
+    4.691
+   ],
+   "carbon_lower_seeds_vs_perf_first": 16,
+   "carbon_wilcoxon_p_vs_perf_first": 0.0022019744329783045
+  },
+  "carbon_only": {
+   "cost": [
+    155.093,
+    16.705
+   ],
+   "carbon_kg": [
+    5.242,
+    0.64
+   ],
+   "avg_wait_h": [
+    2.989,
+    0.472
+   ],
+   "avg_turnaround_h": [
+    5.826,
+    0.803
+   ],
+   "unschedulable": [
+    0.1,
+    0.3
+   ],
+   "utilization_pct": [
+    15.175,
+    1.614
+   ],
+   "common_jobs": [
+    281.6,
+    9.594
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.3,
+    "Dublin (Ireland)": 0.2,
+    "Stockholm (Sweden)": 50.6
+   },
+   "cost_red_vs_first_fit": [
+    7.924,
+    11.599
+   ],
+   "carbon_red_vs_first_fit": [
+    50.926,
+    3.693
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    18.018,
+    7.114
+   ],
+   "carbon_red_vs_perf_first": [
+    47.777,
+    3.731
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  },
+  "weighted": {
+   "cost": [
+    140.161,
+    15.152
+   ],
+   "carbon_kg": [
+    5.609,
+    0.704
+   ],
+   "avg_wait_h": [
+    0.662,
+    0.247
+   ],
+   "avg_turnaround_h": [
+    3.499,
+    0.545
+   ],
+   "unschedulable": [
+    0.2,
+    0.6
+   ],
+   "utilization_pct": [
+    18.91,
+    2.083
+   ],
+   "common_jobs": [
+    281.6,
+    9.594
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.3,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 50.7
+   },
+   "cost_red_vs_first_fit": [
+    16.838,
+    10.181
+   ],
+   "carbon_red_vs_first_fit": [
+    47.494,
+    4.081
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    25.942,
+    6.228
+   ],
+   "carbon_red_vs_perf_first": [
+    44.124,
+    4.128
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  }
+ },
+ "decomposition": {
+  "first_fit_home": {
+   "cost": [
+    132.076,
+    10.7
+   ],
+   "carbon_kg": [
+    11.312,
+    1.008
+   ],
+   "avg_wait_h": [
+    0.512,
+    0.45
+   ],
+   "avg_turnaround_h": [
+    3.507,
+    0.931
+   ],
+   "unschedulable": [
+    18.3,
+    17.499
+   ],
+   "utilization_pct": [
+    18.905,
+    1.95
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   }
+  },
+  "carbon_only_home": {
+   "cost": [
+    131.408,
+    10.755
+   ],
+   "carbon_kg": [
+    10.446,
+    0.912
+   ],
+   "avg_wait_h": [
+    3.337,
+    0.696
+   ],
+   "avg_turnaround_h": [
+    6.332,
+    1.164
+   ],
+   "unschedulable": [
+    17.4,
+    13.544
+   ],
+   "utilization_pct": [
+    16.52,
+    1.665
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_first_fit_home": [
+    0.488,
+    1.903
+   ],
+   "carbon_red_vs_first_fit_home": [
+    7.632,
+    1.786
+   ],
+   "carbon_lower_seeds_vs_first_fit_home": 20,
+   "carbon_wilcoxon_p_vs_first_fit_home": 1.9073486328125e-06
+  },
+  "carbon_only_now": {
+   "cost": [
+    147.497,
+    13.77
+   ],
+   "carbon_kg": [
+    5.736,
+    0.747
+   ],
+   "avg_wait_h": [
+    0.604,
+    0.143
+   ],
+   "avg_turnaround_h": [
+    3.6,
+    0.61
+   ],
+   "unschedulable": [
+    0.0,
+    0.0
+   ],
+   "utilization_pct": [
+    18.325,
+    2.481
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.3,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 50.7
+   },
+   "cost_red_vs_first_fit_home": [
+    -11.599,
+    3.025
+   ],
+   "carbon_red_vs_first_fit_home": [
+    49.373,
+    4.083
+   ],
+   "carbon_lower_seeds_vs_first_fit_home": 20,
+   "carbon_wilcoxon_p_vs_first_fit_home": 1.9073486328125e-06
+  },
+  "carbon_only": {
+   "cost": [
+    150.697,
+    12.647
+   ],
+   "carbon_kg": [
+    5.343,
+    0.671
+   ],
+   "avg_wait_h": [
+    3.259,
+    0.684
+   ],
+   "avg_turnaround_h": [
+    6.254,
+    1.171
+   ],
+   "unschedulable": [
+    0.1,
+    0.3
+   ],
+   "utilization_pct": [
+    15.175,
+    1.614
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.3,
+    "Dublin (Ireland)": 0.2,
+    "Stockholm (Sweden)": 50.6
+   },
+   "cost_red_vs_first_fit_home": [
+    -14.101,
+    2.158
+   ],
+   "carbon_red_vs_first_fit_home": [
+    52.816,
+    3.748
+   ],
+   "carbon_lower_seeds_vs_first_fit_home": 20,
+   "carbon_wilcoxon_p_vs_first_fit_home": 1.9073486328125e-06
+  },
+  "weighted_home": {
+   "cost": [
+    127.798,
+    11.094
+   ],
+   "carbon_kg": [
+    11.067,
+    0.972
+   ],
+   "avg_wait_h": [
+    0.915,
+    0.452
+   ],
+   "avg_turnaround_h": [
+    3.91,
+    0.93
+   ],
+   "unschedulable": [
+    13.7,
+    11.946
+   ],
+   "utilization_pct": [
+    18.41,
+    1.658
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_first_fit_home": [
+    3.285,
+    1.124
+   ],
+   "carbon_red_vs_first_fit_home": [
+    2.156,
+    0.82
+   ],
+   "carbon_lower_seeds_vs_first_fit_home": 20,
+   "carbon_wilcoxon_p_vs_first_fit_home": 1.9073486328125e-06
+  },
+  "weighted_now": {
+   "cost": [
+    144.722,
+    13.318
+   ],
+   "carbon_kg": [
+    5.84,
+    0.769
+   ],
+   "avg_wait_h": [
+    0.131,
+    0.089
+   ],
+   "avg_turnaround_h": [
+    3.126,
+    0.557
+   ],
+   "unschedulable": [
+    0.0,
+    0.0
+   ],
+   "utilization_pct": [
+    19.55,
+    2.469
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.3,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 50.7
+   },
+   "cost_red_vs_first_fit_home": [
+    -9.506,
+    2.738
+   ],
+   "carbon_red_vs_first_fit_home": [
+    48.458,
+    4.231
+   ],
+   "carbon_lower_seeds_vs_first_fit_home": 20,
+   "carbon_wilcoxon_p_vs_first_fit_home": 1.9073486328125e-06
+  },
+  "weighted": {
+   "cost": [
+    136.688,
+    12.112
+   ],
+   "carbon_kg": [
+    5.742,
+    0.743
+   ],
+   "avg_wait_h": [
+    0.708,
+    0.285
+   ],
+   "avg_turnaround_h": [
+    3.703,
+    0.737
+   ],
+   "unschedulable": [
+    0.2,
+    0.6
+   ],
+   "utilization_pct": [
+    18.91,
+    2.083
+   ],
+   "common_jobs": [
+    264.7,
+    25.765
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.3,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 50.7
+   },
+   "cost_red_vs_first_fit_home": [
+    -3.436,
+    1.783
+   ],
+   "carbon_red_vs_first_fit_home": [
+    49.31,
+    4.116
+   ],
+   "carbon_lower_seeds_vs_first_fit_home": 20,
+   "carbon_wilcoxon_p_vs_first_fit_home": 1.9073486328125e-06
+  }
+ },
+ "weight_sweep": [
+  {
+   "w": [
+    0.9,
+    0.0,
+    0.1
+   ],
+   "carbon_share": 0,
+   "cost": [
+    120.151,
+    13.38
+   ],
+   "carbon_kg": [
+    9.42,
+    0.891
+   ],
+   "avg_wait_h": [
+    2.938,
+    0.762
+   ],
+   "unschedulable": [
+    16.65,
+    9.598
+   ],
+   "cost_red_vs_first_fit": [
+    28.855,
+    8.681
+   ],
+   "carbon_red_vs_first_fit": [
+    11.974,
+    3.787
+   ]
+  },
+  {
+   "w": [
+    0.8775,
+    0.0225,
+    0.1
+   ],
+   "carbon_share": 0.025,
+   "cost": [
+    120.574,
+    13.656
+   ],
+   "carbon_kg": [
+    9.28,
+    0.873
+   ],
+   "avg_wait_h": [
+    2.869,
+    0.73
+   ],
+   "unschedulable": [
+    15.8,
+    9.288
+   ],
+   "cost_red_vs_first_fit": [
+    28.771,
+    8.641
+   ],
+   "carbon_red_vs_first_fit": [
+    13.598,
+    3.458
+   ]
+  },
+  {
+   "w": [
+    0.855,
+    0.045,
+    0.1
+   ],
+   "carbon_share": 0.05,
+   "cost": [
+    120.806,
+    13.763
+   ],
+   "carbon_kg": [
+    9.128,
+    0.86
+   ],
+   "avg_wait_h": [
+    2.823,
+    0.712
+   ],
+   "unschedulable": [
+    15.25,
+    8.831
+   ],
+   "cost_red_vs_first_fit": [
+    28.705,
+    8.648
+   ],
+   "carbon_red_vs_first_fit": [
+    15.149,
+    3.48
+   ]
+  },
+  {
+   "w": [
+    0.8325,
+    0.0675,
+    0.1
+   ],
+   "carbon_share": 0.075,
+   "cost": [
+    121.019,
+    13.752
+   ],
+   "carbon_kg": [
+    9.005,
+    0.846
+   ],
+   "avg_wait_h": [
+    2.778,
+    0.697
+   ],
+   "unschedulable": [
+    15.0,
+    8.538
+   ],
+   "cost_red_vs_first_fit": [
+    28.613,
+    8.666
+   ],
+   "carbon_red_vs_first_fit": [
+    16.36,
+    3.631
+   ]
+  },
+  {
+   "w": [
+    0.81,
+    0.09,
+    0.1
+   ],
+   "carbon_share": 0.1,
+   "cost": [
+    121.503,
+    14.07
+   ],
+   "carbon_kg": [
+    8.847,
+    0.866
+   ],
+   "avg_wait_h": [
+    2.735,
+    0.687
+   ],
+   "unschedulable": [
+    14.35,
+    8.211
+   ],
+   "cost_red_vs_first_fit": [
+    28.427,
+    8.686
+   ],
+   "carbon_red_vs_first_fit": [
+    18.027,
+    3.743
+   ]
+  },
+  {
+   "w": [
+    0.7875,
+    0.1125,
+    0.1
+   ],
+   "carbon_share": 0.125,
+   "cost": [
+    122.653,
+    14.069
+   ],
+   "carbon_kg": [
+    8.566,
+    0.909
+   ],
+   "avg_wait_h": [
+    2.664,
+    0.697
+   ],
+   "unschedulable": [
+    12.45,
+    7.691
+   ],
+   "cost_red_vs_first_fit": [
+    28.002,
+    8.829
+   ],
+   "carbon_red_vs_first_fit": [
+    21.232,
+    3.53
+   ]
+  },
+  {
+   "w": [
+    0.765,
+    0.135,
+    0.1
+   ],
+   "carbon_share": 0.15,
+   "cost": [
+    124.531,
+    14.563
+   ],
+   "carbon_kg": [
+    7.821,
+    0.849
+   ],
+   "avg_wait_h": [
+    2.688,
+    0.691
+   ],
+   "unschedulable": [
+    9.1,
+    6.347
+   ],
+   "cost_red_vs_first_fit": [
+    27.333,
+    8.855
+   ],
+   "carbon_red_vs_first_fit": [
+    28.815,
+    3.998
+   ]
+  },
+  {
+   "w": [
+    0.72,
+    0.18,
+    0.1
+   ],
+   "carbon_share": 0.2,
+   "cost": [
+    127.131,
+    14.866
+   ],
+   "carbon_kg": [
+    7.145,
+    0.893
+   ],
+   "avg_wait_h": [
+    2.638,
+    0.648
+   ],
+   "unschedulable": [
+    6.1,
+    4.742
+   ],
+   "cost_red_vs_first_fit": [
+    26.145,
+    9.055
+   ],
+   "carbon_red_vs_first_fit": [
+    35.514,
+    5.138
+   ]
+  },
+  {
+   "w": [
+    0.63,
+    0.27,
+    0.1
+   ],
+   "carbon_share": 0.3,
+   "cost": [
+    132.299,
+    15.121
+   ],
+   "carbon_kg": [
+    6.206,
+    0.854
+   ],
+   "avg_wait_h": [
+    2.397,
+    0.606
+   ],
+   "unschedulable": [
+    2.0,
+    2.95
+   ],
+   "cost_red_vs_first_fit": [
+    23.489,
+    9.498
+   ],
+   "carbon_red_vs_first_fit": [
+    44.607,
+    4.242
+   ]
+  },
+  {
+   "w": [
+    0.45,
+    0.45,
+    0.1
+   ],
+   "carbon_share": 0.5,
+   "cost": [
+    135.55,
+    15.406
+   ],
+   "carbon_kg": [
+    5.971,
+    0.854
+   ],
+   "avg_wait_h": [
+    2.065,
+    0.56
+   ],
+   "unschedulable": [
+    0.9,
+    1.48
+   ],
+   "cost_red_vs_first_fit": [
+    21.665,
+    9.753
+   ],
+   "carbon_red_vs_first_fit": [
+    46.808,
+    4.182
+   ]
+  },
+  {
+   "w": [
+    0.27,
+    0.63,
+    0.1
+   ],
+   "carbon_share": 0.7,
+   "cost": [
+    141.376,
+    16.313
+   ],
+   "carbon_kg": [
+    5.887,
+    0.846
+   ],
+   "avg_wait_h": [
+    1.467,
+    0.504
+   ],
+   "unschedulable": [
+    0.4,
+    0.97
+   ],
+   "cost_red_vs_first_fit": [
+    18.366,
+    10.152
+   ],
+   "carbon_red_vs_first_fit": [
+    47.617,
+    4.19
+   ]
+  },
+  {
+   "w": [
+    0.0,
+    0.9,
+    0.1
+   ],
+   "carbon_share": 1,
+   "cost": [
+    154.53,
+    19.627
+   ],
+   "carbon_kg": [
+    5.783,
+    0.836
+   ],
+   "avg_wait_h": [
+    0.954,
+    0.278
+   ],
+   "unschedulable": [
+    0.0,
+    0.0
+   ],
+   "cost_red_vs_first_fit": [
+    11.072,
+    9.643
+   ],
+   "carbon_red_vs_first_fit": [
+    48.574,
+    4.142
+   ]
+  }
+ ],
+ "weight_sweep_minmax": [
+  {
+   "w": [
+    0.9,
+    0.0,
+    0.1
+   ],
+   "carbon_share": 0,
+   "cost": [
+    122.091,
+    13.487
+   ],
+   "carbon_kg": [
+    9.542,
+    0.882
+   ],
+   "avg_wait_h": [
+    2.643,
+    0.64
+   ],
+   "unschedulable": [
+    13.75,
+    9.502
+   ],
+   "cost_red_vs_first_fit": [
+    28.086,
+    8.752
+   ],
+   "carbon_red_vs_first_fit": [
+    11.574,
+    3.792
+   ]
+  },
+  {
+   "w": [
+    0.8775,
+    0.0225,
+    0.1
+   ],
+   "carbon_share": 0.025,
+   "cost": [
+    123.088,
+    13.77
+   ],
+   "carbon_kg": [
+    9.292,
+    0.886
+   ],
+   "avg_wait_h": [
+    2.521,
+    0.615
+   ],
+   "unschedulable": [
+    11.85,
+    8.929
+   ],
+   "cost_red_vs_first_fit": [
+    27.771,
+    8.782
+   ],
+   "carbon_red_vs_first_fit": [
+    14.434,
+    4.097
+   ]
+  },
+  {
+   "w": [
+    0.855,
+    0.045,
+    0.1
+   ],
+   "carbon_share": 0.05,
+   "cost": [
+    124.107,
+    14.25
+   ],
+   "carbon_kg": [
+    9.003,
+    0.846
+   ],
+   "avg_wait_h": [
+    2.455,
+    0.593
+   ],
+   "unschedulable": [
+    10.45,
+    8.028
+   ],
+   "cost_red_vs_first_fit": [
+    27.394,
+    8.707
+   ],
+   "carbon_red_vs_first_fit": [
+    17.465,
+    4.226
+   ]
+  },
+  {
+   "w": [
+    0.8325,
+    0.0675,
+    0.1
+   ],
+   "carbon_share": 0.075,
+   "cost": [
+    126.808,
+    14.615
+   ],
+   "carbon_kg": [
+    8.098,
+    0.87
+   ],
+   "avg_wait_h": [
+    2.426,
+    0.614
+   ],
+   "unschedulable": [
+    6.15,
+    5.552
+   ],
+   "cost_red_vs_first_fit": [
+    26.329,
+    8.853
+   ],
+   "carbon_red_vs_first_fit": [
+    26.775,
+    4.67
+   ]
+  },
+  {
+   "w": [
+    0.81,
+    0.09,
+    0.1
+   ],
+   "carbon_share": 0.1,
+   "cost": [
+    129.477,
+    14.973
+   ],
+   "carbon_kg": [
+    7.236,
+    0.915
+   ],
+   "avg_wait_h": [
+    2.421,
+    0.605
+   ],
+   "unschedulable": [
+    3.2,
+    3.881
+   ],
+   "cost_red_vs_first_fit": [
+    25.044,
+    9.223
+   ],
+   "carbon_red_vs_first_fit": [
+    35.105,
+    5.435
+   ]
+  },
+  {
+   "w": [
+    0.7875,
+    0.1125,
+    0.1
+   ],
+   "carbon_share": 0.125,
+   "cost": [
+    132.119,
+    15.16
+   ],
+   "carbon_kg": [
+    6.672,
+    0.906
+   ],
+   "avg_wait_h": [
+    2.357,
+    0.58
+   ],
+   "unschedulable": [
+    1.8,
+    2.657
+   ],
+   "cost_red_vs_first_fit": [
+    23.614,
+    9.337
+   ],
+   "carbon_red_vs_first_fit": [
+    40.381,
+    5.297
+   ]
+  },
+  {
+   "w": [
+    0.765,
+    0.135,
+    0.1
+   ],
+   "carbon_share": 0.15,
+   "cost": [
+    134.662,
+    14.965
+   ],
+   "carbon_kg": [
+    6.082,
+    0.865
+   ],
+   "avg_wait_h": [
+    2.364,
+    0.594
+   ],
+   "unschedulable": [
+    1.5,
+    2.48
+   ],
+   "cost_red_vs_first_fit": [
+    22.087,
+    9.871
+   ],
+   "carbon_red_vs_first_fit": [
+    45.749,
+    4.34
+   ]
+  },
+  {
+   "w": [
+    0.72,
+    0.18,
+    0.1
+   ],
+   "carbon_share": 0.2,
+   "cost": [
+    135.153,
+    15.161
+   ],
+   "carbon_kg": [
+    6.063,
+    0.866
+   ],
+   "avg_wait_h": [
+    2.321,
+    0.569
+   ],
+   "unschedulable": [
+    1.3,
+    2.17
+   ],
+   "cost_red_vs_first_fit": [
+    21.846,
+    9.817
+   ],
+   "carbon_red_vs_first_fit": [
+    45.951,
+    4.32
+   ]
+  },
+  {
+   "w": [
+    0.63,
+    0.27,
+    0.1
+   ],
+   "carbon_share": 0.3,
+   "cost": [
+    136.587,
+    15.619
+   ],
+   "carbon_kg": [
+    6.011,
+    0.86
+   ],
+   "avg_wait_h": [
+    2.192,
+    0.499
+   ],
+   "unschedulable": [
+    1.2,
+    1.661
+   ],
+   "cost_red_vs_first_fit": [
+    21.054,
+    9.748
+   ],
+   "carbon_red_vs_first_fit": [
+    46.414,
+    4.293
+   ]
+  },
+  {
+   "w": [
+    0.45,
+    0.45,
+    0.1
+   ],
+   "carbon_share": 0.5,
+   "cost": [
+    143.077,
+    17.01
+   ],
+   "carbon_kg": [
+    5.842,
+    0.843
+   ],
+   "avg_wait_h": [
+    1.595,
+    0.378
+   ],
+   "unschedulable": [
+    0.45,
+    0.921
+   ],
+   "cost_red_vs_first_fit": [
+    17.455,
+    9.865
+   ],
+   "carbon_red_vs_first_fit": [
+    48.011,
+    4.15
+   ]
+  },
+  {
+   "w": [
+    0.27,
+    0.63,
+    0.1
+   ],
+   "carbon_share": 0.7,
+   "cost": [
+    149.43,
+    17.997
+   ],
+   "carbon_kg": [
+    5.754,
+    0.834
+   ],
+   "avg_wait_h": [
+    1.422,
+    0.355
+   ],
+   "unschedulable": [
+    0.3,
+    0.64
+   ],
+   "cost_red_vs_first_fit": [
+    13.835,
+    10.081
+   ],
+   "carbon_red_vs_first_fit": [
+    48.808,
+    4.147
+   ]
+  },
+  {
+   "w": [
+    0.0,
+    0.9,
+    0.1
+   ],
+   "carbon_share": 1,
+   "cost": [
+    153.206,
+    18.845
+   ],
+   "carbon_kg": [
+    5.713,
+    0.825
+   ],
+   "avg_wait_h": [
+    1.484,
+    0.354
+   ],
+   "unschedulable": [
+    0.15,
+    0.357
+   ],
+   "cost_red_vs_first_fit": [
+    11.723,
+    10.058
+   ],
+   "carbon_red_vs_first_fit": [
+    49.178,
+    4.084
+   ]
+  }
+ ],
+ "flex_sweep": {
+  "0": {
+   "first_fit": {
+    "cost": [
+     135.373,
+     11.924
+    ],
+    "carbon_kg": [
+     11.602,
+     1.088
+    ],
+    "avg_wait_h": [
+     0.558,
+     0.491
+    ],
+    "avg_turnaround_h": [
+     3.499,
+     0.937
+    ],
+    "unschedulable": [
+     18.3,
+     17.499
+    ],
+    "utilization_pct": [
+     18.905,
+     1.95
+    ],
+    "common_jobs": [
+     276.25,
+     21.043
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 100.0,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     131.254,
+     12.469
+    ],
+    "carbon_kg": [
+     11.349,
+     1.057
+    ],
+    "avg_wait_h": [
+     0.974,
+     0.495
+    ],
+    "avg_turnaround_h": [
+     3.915,
+     0.939
+    ],
+    "unschedulable": [
+     13.7,
+     11.946
+    ],
+    "utilization_pct": [
+     18.41,
+     1.658
+    ],
+    "common_jobs": [
+     276.25,
+     21.043
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 100.0,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 0.0
+    },
+    "cost_red_vs_first_fit": [
+     3.103,
+     1.151
+    ],
+    "carbon_red_vs_first_fit": [
+     2.171,
+     0.839
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "0.25": {
+   "first_fit": {
+    "cost": [
+     165.523,
+     32.461
+    ],
+    "carbon_kg": [
+     11.418,
+     1.12
+    ],
+    "avg_wait_h": [
+     0.198,
+     0.18
+    ],
+    "avg_turnaround_h": [
+     3.024,
+     0.529
+    ],
+    "unschedulable": [
+     4.65,
+     5.842
+    ],
+    "utilization_pct": [
+     19.61,
+     2.547
+    ],
+    "common_jobs": [
+     293.6,
+     6.515
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 92.2,
+     "Dublin (Ireland)": 7.8,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     139.826,
+     16.636
+    ],
+    "carbon_kg": [
+     8.918,
+     1.014
+    ],
+    "avg_wait_h": [
+     0.681,
+     0.277
+    ],
+    "avg_turnaround_h": [
+     3.508,
+     0.618
+    ],
+    "unschedulable": [
+     2.5,
+     3.354
+    ],
+    "utilization_pct": [
+     18.895,
+     1.968
+    ],
+    "common_jobs": [
+     293.6,
+     6.515
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 74.8,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 25.2
+    },
+    "cost_red_vs_first_fit": [
+     14.14,
+     7.663
+    ],
+    "carbon_red_vs_first_fit": [
+     21.989,
+     2.806
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "0.5": {
+   "first_fit": {
+    "cost": [
+     177.853,
+     39.663
+    ],
+    "carbon_kg": [
+     11.204,
+     1.034
+    ],
+    "avg_wait_h": [
+     0.058,
+     0.049
+    ],
+    "avg_turnaround_h": [
+     2.84,
+     0.371
+    ],
+    "unschedulable": [
+     0.8,
+     1.631
+    ],
+    "utilization_pct": [
+     19.865,
+     2.719
+    ],
+    "common_jobs": [
+     299.0,
+     1.761
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.4,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     145.209,
+     17.557
+    ],
+    "carbon_kg": [
+     6.149,
+     0.921
+    ],
+    "avg_wait_h": [
+     0.634,
+     0.232
+    ],
+    "avg_turnaround_h": [
+     3.415,
+     0.514
+    ],
+    "unschedulable": [
+     0.2,
+     0.6
+    ],
+    "utilization_pct": [
+     18.91,
+     2.083
+    ],
+    "common_jobs": [
+     299.0,
+     1.761
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     16.301,
+     9.784
+    ],
+    "carbon_red_vs_first_fit": [
+     45.336,
+     4.598
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "0.75": {
+   "first_fit": {
+    "cost": [
+     182.165,
+     40.922
+    ],
+    "carbon_kg": [
+     11.093,
+     0.985
+    ],
+    "avg_wait_h": [
+     0.015,
+     0.01
+    ],
+    "avg_turnaround_h": [
+     2.788,
+     0.332
+    ],
+    "unschedulable": [
+     0.05,
+     0.218
+    ],
+    "utilization_pct": [
+     19.935,
+     2.763
+    ],
+    "common_jobs": [
+     299.95,
+     0.218
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 86.8,
+     "Dublin (Ireland)": 13.0,
+     "Stockholm (Sweden)": 0.1
+    }
+   },
+   "weighted": {
+    "cost": [
+     150.647,
+     18.603
+    ],
+    "carbon_kg": [
+     3.403,
+     0.572
+    ],
+    "avg_wait_h": [
+     0.751,
+     0.341
+    ],
+    "avg_turnaround_h": [
+     3.524,
+     0.614
+    ],
+    "unschedulable": [
+     0.0,
+     0.0
+    ],
+    "utilization_pct": [
+     18.72,
+     2.077
+    ],
+    "common_jobs": [
+     299.95,
+     0.218
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 24.7,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 75.3
+    },
+    "cost_red_vs_first_fit": [
+     15.214,
+     9.825
+    ],
+    "carbon_red_vs_first_fit": [
+     69.473,
+     3.147
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "1": {
+   "first_fit": {
+    "cost": [
+     184.498,
+     42.189
+    ],
+    "carbon_kg": [
+     11.026,
+     0.945
+    ],
+    "avg_wait_h": [
+     0.0,
+     0.0
+    ],
+    "avg_turnaround_h": [
+     2.773,
+     0.323
+    ],
+    "unschedulable": [
+     0.0,
+     0.0
+    ],
+    "utilization_pct": [
+     19.96,
+     2.789
+    ],
+    "common_jobs": [
+     300.0,
+     0.0
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 86.1,
+     "Dublin (Ireland)": 13.8,
+     "Stockholm (Sweden)": 0.2
+    }
+   },
+   "weighted": {
+    "cost": [
+     155.029,
+     19.035
+    ],
+    "carbon_kg": [
+     0.949,
+     0.543
+    ],
+    "avg_wait_h": [
+     1.089,
+     0.54
+    ],
+    "avg_turnaround_h": [
+     3.863,
+     0.806
+    ],
+    "unschedulable": [
+     0.0,
+     0.0
+    ],
+    "utilization_pct": [
+     18.405,
+     1.963
+    ],
+    "common_jobs": [
+     300.0,
+     0.0
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 2.5,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 97.5
+    },
+    "cost_red_vs_first_fit": [
+     13.715,
+     10.33
+    ],
+    "carbon_red_vs_first_fit": [
+     91.617,
+     4.196
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  }
+ },
+ "load_sweep": {
+  "300": {
+   "first_fit": {
+    "cost": [
+     177.848,
+     39.658
+    ],
+    "carbon_kg": [
+     11.204,
+     1.034
+    ],
+    "avg_wait_h": [
+     0.058,
+     0.049
+    ],
+    "avg_turnaround_h": [
+     2.84,
+     0.372
+    ],
+    "unschedulable": [
+     0.8,
+     1.631
+    ],
+    "utilization_pct": [
+     19.865,
+     2.719
+    ],
+    "common_jobs": [
+     298.9,
+     1.729
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.4,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "carbon_only": {
+    "cost": [
+     159.711,
+     18.665
+    ],
+    "carbon_kg": [
+     5.711,
+     0.828
+    ],
+    "avg_wait_h": [
+     3.035,
+     0.496
+    ],
+    "avg_turnaround_h": [
+     5.817,
+     0.813
+    ],
+    "unschedulable": [
+     0.1,
+     0.3
+    ],
+    "utilization_pct": [
+     15.175,
+     1.614
+    ],
+    "common_jobs": [
+     298.9,
+     1.729
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.2,
+     "Stockholm (Sweden)": 50.6
+    },
+    "cost_red_vs_first_fit": [
+     7.809,
+     11.365
+    ],
+    "carbon_red_vs_first_fit": [
+     49.209,
+     4.08
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   },
+   "weighted": {
+    "cost": [
+     145.203,
+     17.552
+    ],
+    "carbon_kg": [
+     6.149,
+     0.921
+    ],
+    "avg_wait_h": [
+     0.634,
+     0.232
+    ],
+    "avg_turnaround_h": [
+     3.416,
+     0.515
+    ],
+    "unschedulable": [
+     0.2,
+     0.6
+    ],
+    "utilization_pct": [
+     18.91,
+     2.083
+    ],
+    "common_jobs": [
+     298.9,
+     1.729
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     16.302,
+     9.784
+    ],
+    "carbon_red_vs_first_fit": [
+     45.337,
+     4.598
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "600": {
+   "first_fit": {
+    "cost": [
+     418.671,
+     54.758
+    ],
+    "carbon_kg": [
+     17.59,
+     1.137
+    ],
+    "avg_wait_h": [
+     0.472,
+     0.264
+    ],
+    "avg_turnaround_h": [
+     3.396,
+     0.652
+    ],
+    "unschedulable": [
+     35.05,
+     27.062
+    ],
+    "utilization_pct": [
+     37.285,
+     3.741
+    ],
+    "common_jobs": [
+     549.05,
+     33.023
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 66.8,
+     "Dublin (Ireland)": 26.0,
+     "Stockholm (Sweden)": 7.3
+    }
+   },
+   "carbon_only": {
+    "cost": [
+     326.517,
+     33.64
+    ],
+    "carbon_kg": [
+     11.33,
+     1.117
+    ],
+    "avg_wait_h": [
+     3.634,
+     0.614
+    ],
+    "avg_turnaround_h": [
+     6.559,
+     1.006
+    ],
+    "unschedulable": [
+     20.6,
+     16.788
+    ],
+    "utilization_pct": [
+     29.98,
+     2.61
+    ],
+    "common_jobs": [
+     549.05,
+     33.023
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.2,
+     "Dublin (Ireland)": 5.2,
+     "Stockholm (Sweden)": 45.6
+    },
+    "cost_red_vs_first_fit": [
+     21.658,
+     3.473
+    ],
+    "carbon_red_vs_first_fit": [
+     35.66,
+     3.905
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   },
+   "weighted": {
+    "cost": [
+     283.671,
+     29.762
+    ],
+    "carbon_kg": [
+     11.711,
+     1.154
+    ],
+    "avg_wait_h": [
+     1.097,
+     0.588
+    ],
+    "avg_turnaround_h": [
+     4.022,
+     0.958
+    ],
+    "unschedulable": [
+     18.2,
+     17.137
+    ],
+    "utilization_pct": [
+     36.22,
+     3.19
+    ],
+    "common_jobs": [
+     549.05,
+     33.023
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 50.1,
+     "Dublin (Ireland)": 0.7,
+     "Stockholm (Sweden)": 49.3
+    },
+    "cost_red_vs_first_fit": [
+     31.967,
+     2.799
+    ],
+    "carbon_red_vs_first_fit": [
+     33.49,
+     4.106
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "900": {
+   "first_fit": {
+    "cost": [
+     599.447,
+     53.242
+    ],
+    "carbon_kg": [
+     21.072,
+     1.379
+    ],
+    "avg_wait_h": [
+     0.887,
+     0.363
+    ],
+    "avg_turnaround_h": [
+     3.976,
+     0.813
+    ],
+    "unschedulable": [
+     132.45,
+     65.805
+    ],
+    "utilization_pct": [
+     50.645,
+     3.509
+    ],
+    "common_jobs": [
+     727.0,
+     66.73
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 56.1,
+     "Dublin (Ireland)": 28.4,
+     "Stockholm (Sweden)": 15.6
+    }
+   },
+   "carbon_only": {
+    "cost": [
+     499.218,
+     50.656
+    ],
+    "carbon_kg": [
+     15.657,
+     1.317
+    ],
+    "avg_wait_h": [
+     4.111,
+     0.768
+    ],
+    "avg_turnaround_h": [
+     7.2,
+     1.221
+    ],
+    "unschedulable": [
+     90.35,
+     39.924
+    ],
+    "utilization_pct": [
+     41.955,
+     3.447
+    ],
+    "common_jobs": [
+     727.0,
+     66.73
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 47.0,
+     "Dublin (Ireland)": 12.5,
+     "Stockholm (Sweden)": 40.6
+    },
+    "cost_red_vs_first_fit": [
+     16.783,
+     3.096
+    ],
+    "carbon_red_vs_first_fit": [
+     25.74,
+     3.108
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   },
+   "weighted": {
+    "cost": [
+     423.143,
+     52.638
+    ],
+    "carbon_kg": [
+     15.936,
+     1.372
+    ],
+    "avg_wait_h": [
+     2.085,
+     0.725
+    ],
+    "avg_turnaround_h": [
+     5.173,
+     1.167
+    ],
+    "unschedulable": [
+     92.95,
+     56.789
+    ],
+    "utilization_pct": [
+     48.78,
+     3.788
+    ],
+    "common_jobs": [
+     727.0,
+     66.73
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 48.8,
+     "Dublin (Ireland)": 5.7,
+     "Stockholm (Sweden)": 45.5
+    },
+    "cost_red_vs_first_fit": [
+     29.589,
+     3.837
+    ],
+    "carbon_red_vs_first_fit": [
+     24.411,
+     3.513
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "1200": {
+   "first_fit": {
+    "cost": [
+     722.711,
+     49.122
+    ],
+    "carbon_kg": [
+     23.093,
+     1.685
+    ],
+    "avg_wait_h": [
+     1.437,
+     0.571
+    ],
+    "avg_turnaround_h": [
+     4.868,
+     1.142
+    ],
+    "unschedulable": [
+     320.85,
+     119.466
+    ],
+    "utilization_pct": [
+     61.15,
+     2.261
+    ],
+    "common_jobs": [
+     797.75,
+     118.36
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.5,
+     "Dublin (Ireland)": 29.5,
+     "Stockholm (Sweden)": 21.1
+    }
+   },
+   "carbon_only": {
+    "cost": [
+     631.739,
+     50.754
+    ],
+    "carbon_kg": [
+     18.634,
+     1.588
+    ],
+    "avg_wait_h": [
+     4.745,
+     1.016
+    ],
+    "avg_turnaround_h": [
+     8.176,
+     1.598
+    ],
+    "unschedulable": [
+     237.7,
+     88.039
+    ],
+    "utilization_pct": [
+     51.36,
+     3.3
+    ],
+    "common_jobs": [
+     797.75,
+     118.36
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 45.0,
+     "Dublin (Ireland)": 17.4,
+     "Stockholm (Sweden)": 37.5
+    },
+    "cost_red_vs_first_fit": [
+     12.609,
+     3.589
+    ],
+    "carbon_red_vs_first_fit": [
+     19.352,
+     2.475
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   },
+   "weighted": {
+    "cost": [
+     537.232,
+     50.489
+    ],
+    "carbon_kg": [
+     19.01,
+     1.43
+    ],
+    "avg_wait_h": [
+     3.103,
+     0.851
+    ],
+    "avg_turnaround_h": [
+     6.534,
+     1.431
+    ],
+    "unschedulable": [
+     251.3,
+     93.137
+    ],
+    "utilization_pct": [
+     57.29,
+     4.054
+    ],
+    "common_jobs": [
+     797.75,
+     118.36
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 46.4,
+     "Dublin (Ireland)": 11.3,
+     "Stockholm (Sweden)": 42.2
+    },
+    "cost_red_vs_first_fit": [
+     25.699,
+     4.708
+    ],
+    "carbon_red_vs_first_fit": [
+     17.669,
+     1.898
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  }
+ },
+ "slack_sweep": {
+  "0.25": {
+   "first_fit": {
+    "cost": [
+     175.481,
+     37.619
+    ],
+    "carbon_kg": [
+     11.15,
+     1.008
+    ],
+    "avg_wait_h": [
+     0.035,
+     0.027
+    ],
+    "avg_turnaround_h": [
+     2.842,
+     0.37
+    ],
+    "unschedulable": [
+     5.4,
+     4.465
+    ],
+    "utilization_pct": [
+     19.715,
+     2.622
+    ],
+    "common_jobs": [
+     294.55,
+     4.489
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.7,
+     "Dublin (Ireland)": 11.3,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     153.915,
+     19.169
+    ],
+    "carbon_kg": [
+     6.205,
+     0.912
+    ],
+    "avg_wait_h": [
+     0.006,
+     0.008
+    ],
+    "avg_turnaround_h": [
+     2.812,
+     0.353
+    ],
+    "unschedulable": [
+     0.1,
+     0.436
+    ],
+    "utilization_pct": [
+     19.955,
+     2.788
+    ],
+    "common_jobs": [
+     294.55,
+     4.489
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.4,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.6
+    },
+    "cost_red_vs_first_fit": [
+     10.436,
+     9.106
+    ],
+    "carbon_red_vs_first_fit": [
+     44.555,
+     4.679
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "0.5": {
+   "first_fit": {
+    "cost": [
+     177.082,
+     38.938
+    ],
+    "carbon_kg": [
+     11.182,
+     1.021
+    ],
+    "avg_wait_h": [
+     0.046,
+     0.037
+    ],
+    "avg_turnaround_h": [
+     2.846,
+     0.377
+    ],
+    "unschedulable": [
+     3.5,
+     3.735
+    ],
+    "utilization_pct": [
+     19.81,
+     2.672
+    ],
+    "common_jobs": [
+     296.5,
+     3.735
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.5,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     154.583,
+     19.564
+    ],
+    "carbon_kg": [
+     6.252,
+     0.945
+    ],
+    "avg_wait_h": [
+     0.008,
+     0.014
+    ],
+    "avg_turnaround_h": [
+     2.808,
+     0.354
+    ],
+    "unschedulable": [
+     0.05,
+     0.218
+    ],
+    "utilization_pct": [
+     19.96,
+     2.789
+    ],
+    "common_jobs": [
+     296.5,
+     3.735
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     10.747,
+     9.365
+    ],
+    "carbon_red_vs_first_fit": [
+     44.307,
+     4.804
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "1": {
+   "first_fit": {
+    "cost": [
+     177.521,
+     39.331
+    ],
+    "carbon_kg": [
+     11.201,
+     1.035
+    ],
+    "avg_wait_h": [
+     0.053,
+     0.045
+    ],
+    "avg_turnaround_h": [
+     2.844,
+     0.374
+    ],
+    "unschedulable": [
+     2.05,
+     2.291
+    ],
+    "utilization_pct": [
+     19.845,
+     2.703
+    ],
+    "common_jobs": [
+     297.95,
+     2.291
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.5,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     152.924,
+     19.203
+    ],
+    "carbon_kg": [
+     6.248,
+     0.951
+    ],
+    "avg_wait_h": [
+     0.092,
+     0.062
+    ],
+    "avg_turnaround_h": [
+     2.882,
+     0.371
+    ],
+    "unschedulable": [
+     0.0,
+     0.0
+    ],
+    "utilization_pct": [
+     19.615,
+     2.469
+    ],
+    "common_jobs": [
+     297.95,
+     2.291
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     11.854,
+     9.494
+    ],
+    "carbon_red_vs_first_fit": [
+     44.442,
+     4.802
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "2": {
+   "first_fit": {
+    "cost": [
+     177.853,
+     39.663
+    ],
+    "carbon_kg": [
+     11.204,
+     1.034
+    ],
+    "avg_wait_h": [
+     0.058,
+     0.049
+    ],
+    "avg_turnaround_h": [
+     2.84,
+     0.371
+    ],
+    "unschedulable": [
+     0.8,
+     1.631
+    ],
+    "utilization_pct": [
+     19.865,
+     2.719
+    ],
+    "common_jobs": [
+     299.0,
+     1.761
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.4,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     145.209,
+     17.557
+    ],
+    "carbon_kg": [
+     6.149,
+     0.921
+    ],
+    "avg_wait_h": [
+     0.634,
+     0.232
+    ],
+    "avg_turnaround_h": [
+     3.415,
+     0.514
+    ],
+    "unschedulable": [
+     0.2,
+     0.6
+    ],
+    "utilization_pct": [
+     18.91,
+     2.083
+    ],
+    "common_jobs": [
+     299.0,
+     1.761
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     16.301,
+     9.784
+    ],
+    "carbon_red_vs_first_fit": [
+     45.336,
+     4.598
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "4": {
+   "first_fit": {
+    "cost": [
+     177.866,
+     39.655
+    ],
+    "carbon_kg": [
+     11.206,
+     1.037
+    ],
+    "avg_wait_h": [
+     0.062,
+     0.052
+    ],
+    "avg_turnaround_h": [
+     2.841,
+     0.371
+    ],
+    "unschedulable": [
+     0.25,
+     0.698
+    ],
+    "utilization_pct": [
+     19.875,
+     2.719
+    ],
+    "common_jobs": [
+     299.25,
+     1.135
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.4,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     134.575,
+     15.536
+    ],
+    "carbon_kg": [
+     5.951,
+     0.857
+    ],
+    "avg_wait_h": [
+     2.328,
+     0.678
+    ],
+    "avg_turnaround_h": [
+     5.108,
+     0.988
+    ],
+    "unschedulable": [
+     0.5,
+     0.975
+    ],
+    "utilization_pct": [
+     17.875,
+     2.185
+    ],
+    "common_jobs": [
+     299.25,
+     1.135
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     22.318,
+     9.599
+    ],
+    "carbon_red_vs_first_fit": [
+     47.074,
+     4.216
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  },
+  "8": {
+   "first_fit": {
+    "cost": [
+     177.913,
+     39.679
+    ],
+    "carbon_kg": [
+     11.211,
+     1.04
+    ],
+    "avg_wait_h": [
+     0.064,
+     0.054
+    ],
+    "avg_turnaround_h": [
+     2.838,
+     0.369
+    ],
+    "unschedulable": [
+     0.0,
+     0.0
+    ],
+    "utilization_pct": [
+     19.875,
+     2.719
+    ],
+    "common_jobs": [
+     299.9,
+     0.436
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 88.4,
+     "Dublin (Ireland)": 11.5,
+     "Stockholm (Sweden)": 0.0
+    }
+   },
+   "weighted": {
+    "cost": [
+     126.18,
+     14.838
+    ],
+    "carbon_kg": [
+     5.847,
+     0.866
+    ],
+    "avg_wait_h": [
+     4.864,
+     1.173
+    ],
+    "avg_turnaround_h": [
+     7.639,
+     1.465
+    ],
+    "unschedulable": [
+     0.1,
+     0.436
+    ],
+    "utilization_pct": [
+     15.4,
+     2.643
+    ],
+    "common_jobs": [
+     299.9,
+     0.436
+    ],
+    "region_share_pct": {
+     "Mumbai (India)": 49.3,
+     "Dublin (Ireland)": 0.0,
+     "Stockholm (Sweden)": 50.7
+    },
+    "cost_red_vs_first_fit": [
+     27.21,
+     8.855
+    ],
+    "carbon_red_vs_first_fit": [
+     48.041,
+     4.209
+    ],
+    "carbon_lower_seeds_vs_first_fit": 20,
+    "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+   }
+  }
+ },
+ "coupled": {
+  "perf_first": {
+   "cost": [
+    192.917,
+    33.324
+   ],
+   "carbon_kg": [
+    10.028,
+    0.738
+   ],
+   "avg_wait_h": [
+    0.015,
+    0.021
+   ],
+   "avg_turnaround_h": [
+    2.846,
+    0.356
+   ],
+   "unschedulable": [
+    0.1,
+    0.3
+   ],
+   "utilization_pct": [
+    19.91,
+    2.741
+   ],
+   "common_jobs": [
+    282.45,
+    9.877
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 80.2,
+    "Dublin (Ireland)": 18.9,
+    "Stockholm (Sweden)": 0.9
+   },
+   "cost_red_vs_first_fit": [
+    -11.703,
+    5.989
+   ],
+   "carbon_red_vs_first_fit": [
+    5.879,
+    1.178
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06
+  },
+  "first_fit": {
+   "cost": [
+    174.24,
+    36.792
+   ],
+   "carbon_kg": [
+    10.654,
+    0.771
+   ],
+   "avg_wait_h": [
+    0.047,
+    0.036
+   ],
+   "avg_turnaround_h": [
+    2.878,
+    0.372
+   ],
+   "unschedulable": [
+    0.8,
+    1.631
+   ],
+   "utilization_pct": [
+    19.865,
+    2.719
+   ],
+   "common_jobs": [
+    282.45,
+    9.877
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 88.4,
+    "Dublin (Ireland)": 11.5,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_perf_first": [
+    10.215,
+    4.89
+   ],
+   "carbon_red_vs_perf_first": [
+    -6.263,
+    1.335
+   ],
+   "carbon_lower_seeds_vs_perf_first": 0,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  },
+  "cost_only": {
+   "cost": [
+    119.815,
+    13.098
+   ],
+   "carbon_kg": [
+    8.66,
+    0.859
+   ],
+   "avg_wait_h": [
+    3.444,
+    0.756
+   ],
+   "avg_turnaround_h": [
+    6.275,
+    1.07
+   ],
+   "unschedulable": [
+    16.55,
+    9.887
+   ],
+   "utilization_pct": [
+    15.785,
+    2.683
+   ],
+   "common_jobs": [
+    282.45,
+    9.877
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 84.7,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 15.3
+   },
+   "cost_red_vs_first_fit": [
+    29.563,
+    8.51
+   ],
+   "carbon_red_vs_first_fit": [
+    18.798,
+    4.062
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    37.08,
+    5.332
+   ],
+   "carbon_red_vs_perf_first": [
+    13.731,
+    4.08
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  },
+  "carbon_only": {
+   "cost": [
+    127.891,
+    13.134
+   ],
+   "carbon_kg": [
+    5.065,
+    0.586
+   ],
+   "avg_wait_h": [
+    3.216,
+    0.676
+   ],
+   "avg_turnaround_h": [
+    6.047,
+    0.991
+   ],
+   "unschedulable": [
+    1.1,
+    1.921
+   ],
+   "utilization_pct": [
+    17.065,
+    2.547
+   ],
+   "common_jobs": [
+    282.45,
+    9.877
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.2,
+    "Dublin (Ireland)": 0.2,
+    "Stockholm (Sweden)": 50.6
+   },
+   "cost_red_vs_first_fit": [
+    24.706,
+    9.568
+   ],
+   "carbon_red_vs_first_fit": [
+    52.525,
+    3.525
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    32.756,
+    6.103
+   ],
+   "carbon_red_vs_perf_first": [
+    49.568,
+    3.56
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  },
+  "weighted": {
+   "cost": [
+    137.406,
+    13.956
+   ],
+   "carbon_kg": [
+    5.302,
+    0.628
+   ],
+   "avg_wait_h": [
+    1.027,
+    0.372
+   ],
+   "avg_turnaround_h": [
+    3.858,
+    0.683
+   ],
+   "unschedulable": [
+    1.55,
+    2.397
+   ],
+   "utilization_pct": [
+    18.475,
+    1.973
+   ],
+   "common_jobs": [
+    282.45,
+    9.877
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 49.2,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 50.8
+   },
+   "cost_red_vs_first_fit": [
+    19.094,
+    10.291
+   ],
+   "carbon_red_vs_first_fit": [
+    50.301,
+    3.934
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    27.757,
+    6.483
+   ],
+   "carbon_red_vs_perf_first": [
+    47.204,
+    4.003
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  }
+ },
+ "time_only": {
+  "perf_first": {
+   "cost": [
+    125.109,
+    8.955
+   ],
+   "carbon_kg": [
+    10.542,
+    0.809
+   ],
+   "avg_wait_h": [
+    0.393,
+    0.351
+   ],
+   "avg_turnaround_h": [
+    3.471,
+    0.841
+   ],
+   "unschedulable": [
+    18.3,
+    17.499
+   ],
+   "utilization_pct": [
+    18.905,
+    1.95
+   ],
+   "common_jobs": [
+    242.1,
+    30.035
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_first_fit": [
+    0.0,
+    0.0
+   ],
+   "carbon_red_vs_first_fit": [
+    0.0,
+    0.0
+   ],
+   "carbon_lower_seeds_vs_first_fit": 0,
+   "carbon_wilcoxon_p_vs_first_fit": 1.0
+  },
+  "first_fit": {
+   "cost": [
+    125.109,
+    8.955
+   ],
+   "carbon_kg": [
+    10.542,
+    0.809
+   ],
+   "avg_wait_h": [
+    0.393,
+    0.351
+   ],
+   "avg_turnaround_h": [
+    3.471,
+    0.841
+   ],
+   "unschedulable": [
+    18.3,
+    17.499
+   ],
+   "utilization_pct": [
+    18.905,
+    1.95
+   ],
+   "common_jobs": [
+    242.1,
+    30.035
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_perf_first": [
+    0.0,
+    0.0
+   ],
+   "carbon_red_vs_perf_first": [
+    0.0,
+    0.0
+   ],
+   "carbon_lower_seeds_vs_perf_first": 0,
+   "carbon_wilcoxon_p_vs_perf_first": 1.0
+  },
+  "cost_only": {
+   "cost": [
+    109.739,
+    8.405
+   ],
+   "carbon_kg": [
+    10.375,
+    0.781
+   ],
+   "avg_wait_h": [
+    3.842,
+    0.976
+   ],
+   "avg_turnaround_h": [
+    6.921,
+    1.46
+   ],
+   "unschedulable": [
+    38.25,
+    18.662
+   ],
+   "utilization_pct": [
+    14.21,
+    2.212
+   ],
+   "common_jobs": [
+    242.1,
+    30.035
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_first_fit": [
+    12.311,
+    1.103
+   ],
+   "carbon_red_vs_first_fit": [
+    1.575,
+    1.334
+   ],
+   "carbon_lower_seeds_vs_first_fit": 17,
+   "carbon_wilcoxon_p_vs_first_fit": 4.76837158203125e-05,
+   "cost_red_vs_perf_first": [
+    12.311,
+    1.103
+   ],
+   "carbon_red_vs_perf_first": [
+    1.575,
+    1.334
+   ],
+   "carbon_lower_seeds_vs_perf_first": 17,
+   "carbon_wilcoxon_p_vs_perf_first": 4.76837158203125e-05
+  },
+  "carbon_only": {
+   "cost": [
+    124.769,
+    9.538
+   ],
+   "carbon_kg": [
+    9.712,
+    0.698
+   ],
+   "avg_wait_h": [
+    3.355,
+    0.725
+   ],
+   "avg_turnaround_h": [
+    6.433,
+    1.206
+   ],
+   "unschedulable": [
+    17.4,
+    13.544
+   ],
+   "utilization_pct": [
+    16.52,
+    1.665
+   ],
+   "common_jobs": [
+    242.1,
+    30.035
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_first_fit": [
+    0.284,
+    1.913
+   ],
+   "carbon_red_vs_first_fit": [
+    7.831,
+    1.912
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    0.284,
+    1.913
+   ],
+   "carbon_red_vs_perf_first": [
+    7.831,
+    1.912
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  },
+  "weighted": {
+   "cost": [
+    120.335,
+    8.853
+   ],
+   "carbon_kg": [
+    10.291,
+    0.76
+   ],
+   "avg_wait_h": [
+    0.905,
+    0.44
+   ],
+   "avg_turnaround_h": [
+    3.984,
+    0.928
+   ],
+   "unschedulable": [
+    13.7,
+    11.946
+   ],
+   "utilization_pct": [
+    18.41,
+    1.658
+   ],
+   "common_jobs": [
+    242.1,
+    30.035
+   ],
+   "region_share_pct": {
+    "Mumbai (India)": 100.0,
+    "Dublin (Ireland)": 0.0,
+    "Stockholm (Sweden)": 0.0
+   },
+   "cost_red_vs_first_fit": [
+    3.828,
+    1.006
+   ],
+   "carbon_red_vs_first_fit": [
+    2.363,
+    0.856
+   ],
+   "carbon_lower_seeds_vs_first_fit": 20,
+   "carbon_wilcoxon_p_vs_first_fit": 1.9073486328125e-06,
+   "cost_red_vs_perf_first": [
+    3.828,
+    1.006
+   ],
+   "carbon_red_vs_perf_first": [
+    2.363,
+    0.856
+   ],
+   "carbon_lower_seeds_vs_perf_first": 20,
+   "carbon_wilcoxon_p_vs_perf_first": 1.9073486328125e-06
+  }
+ }
+}

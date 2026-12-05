@@ -1,0 +1,15 @@
+
+__pycache__/
+.pyc/
+venv/
+.venv/
+
+# Uploaded files and local database
+uploads
+scheduler.db
+
+# Secrets and editor/OS files
+.env
+.vscode
+.DS_Store
+Thumbs.db

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenSched v2 – Carbon-Aware Scheduler</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="{{ url_for('static', filename='lab.css') }}" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+:root{--g:#16a34a;--b:#64748b}
+body{background:#f4f7f5;color:#1e293b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.nav-top{background:#fff;border-bottom:1px solid #e2e8f0}
+.brand{font-weight:700;color:#14532d}.brand span{color:var(--g)}
+.card{border:0;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.kpi small{color:var(--b);text-transform:uppercase;letter-spacing:.04em;font-size:.7rem}
+.kpi h3{margin:.2rem 0 0;font-weight:700}.good{color:var(--g)}.bad{color:#dc2626}
+.nav-pills .nav-link{color:var(--b);border-radius:10px}.nav-pills .nav-link.active{background:#dcfce7;color:#14532d}
+.btn-g{background:var(--g);color:#fff;border:0}.btn-g:hover{background:#15803d;color:#fff}
+table{font-size:.86rem}.tbl{max-height:480px;overflow:auto}
+.real{background:#dcfce7;color:#166534}.assumed{background:#fef3c7;color:#92400e}
+tr.hl td{background:#f0fdf4}
+</style></head><body>
+<div class="nav-top py-3 mb-4"><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div class="brand fs-5">🌿 Green<span>Sched</span> <small class="text-muted fw-normal">real traces · SimPy simulation</small></div>
+  <ul class="nav nav-pills" id="tabs">
+    <li class="nav-item"><a class="nav-link active" data-t="dash" href="#">Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" data-t="exp" href="#">Experiments</a></li>
+    <li class="nav-item"><a class="nav-link" data-t="submit" href="#">Submit workload</a></li>
+    <li class="nav-item"><a class="nav-link" data-t="dec" href="#">Decisions</a></li>
+    <li class="nav-item"><a class="nav-link" data-t="lab" href="#">Data Lab</a></li>
+    <li class="nav-item"><a class="nav-link" data-t="data" href="#">Data &amp; assumptions</a></li>
+  </ul></div></div>
+
+<div class="container pb-5">
+<!-- DASHBOARD -->
+<section id="dash">
+  <div class="card p-3 mb-3"><div class="row g-3 align-items-end">
+    <div class="col-md-2 col-6"><label class="form-label small">Cost α: <b id="va">0.4</b></label><input id="a" type="range" class="form-range" min="0" max="1" step=".05" value=".4"></div>
+    <div class="col-md-2 col-6"><label class="form-label small">Carbon β: <b id="vb">0.4</b></label><input id="b" type="range" class="form-range" min="0" max="1" step=".05" value=".4"></div>
+    <div class="col-md-2 col-6"><label class="form-label small">Delay γ: <b id="vg">0.2</b></label><input id="g" type="range" class="form-range" min="0" max="1" step=".05" value=".2"></div>
+    <div class="col-md-2 col-6"><label class="form-label small">Jobs allowed to leave home region: <b id="vf">50</b>%</label><input id="f" type="range" class="form-range" min="0" max="100" step="10" value="50"></div>
+    <div class="col-md-1 col-6"><label class="form-label small">Deadline slack</label><select id="k" class="form-select form-select-sm"><option value=".5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
+    <div class="col-md-1 col-6"><label class="form-label small">Trace seed</label><input id="seed" type="number" class="form-control form-control-sm" value="1" min="0"></div>
+    <div class="col-md-2 d-grid"><button class="btn btn-g" onclick="run()">▶ Run all schedulers</button></div></div></div>
+  <div id="empty" class="text-center text-muted py-5">Press <b>Run all schedulers</b>. Each run samples 300 real jobs from a 48-hour window of the LCG grid log and replays them through a SimPy cloud.</div>
+  <div id="out" style="display:none">
+    <div class="row g-3 mb-3" id="kpis"></div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-4"><div class="card p-3"><h6>Total cost (₹)</h6><canvas id="c1" height="320"></canvas></div></div>
+      <div class="col-lg-4"><div class="card p-3"><h6>Total carbon (kg CO₂)</h6><canvas id="c2" height="320"></canvas></div></div>
+      <div class="col-lg-4"><div class="card p-3"><h6>Average wait before start (h)</h6><canvas id="c3" height="320"></canvas></div></div></div>
+    <div class="card p-3 mb-3"><h6>All schedulers, same jobs <small class="text-muted" id="cmpnote"></small></h6><div class="table-responsive"><table class="table mb-0" id="cmp"></table></div></div>
+  </div>
+  <div class="card p-3"><h6>Grid carbon intensity by region, first 48 h (gCO₂/kWh) <small class="text-muted" id="gridnote">annual mean is real (Ember/OWID); hourly shape is an assumption</small></h6><canvas id="c4" height="300"></canvas></div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section id="exp" style="display:none">
+  <div id="expmsg" class="text-muted">Loading…</div>
+  <div id="expstale" class="alert alert-warning small py-2" style="display:none">The carbon profile has changed since these results were produced. Run <code>python experiments.py</code> to refresh them.</div>
+  <div id="expbody" style="display:none">
+    <div class="card p-3 mb-3"><h6>Main result <small class="text-muted" id="expcfg"></small></h6><div class="table-responsive"><table class="table mb-0" id="t_main"></table></div></div>
+    <div class="card p-3 mb-3"><h6>Time-shifting only (no job may leave Mumbai)</h6><div class="table-responsive"><table class="table mb-0" id="t_time"></table></div>
+      <p class="small text-muted mt-2 mb-0">In this model price and carbon share the same assumed daily shape, so inside one region cost and carbon move together. Real grids can differ.</p></div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-6"><div class="card p-3"><h6>Effect of deadline slack (proposed vs first-fit)</h6><canvas id="c5" height="360"></canvas></div></div>
+      <div class="col-lg-6"><div class="card p-3"><h6>Weight sweep: cost vs carbon</h6><canvas id="c6" height="360"></canvas></div></div></div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit" style="display:none"><div class="card p-4 mx-auto" style="max-width:640px">
+  <h5 class="mb-1">Submit a workload</h5><p class="small text-muted">Times are hours since the start of the simulated 48 h window (00:00 UTC). The job is added to the next run on the Dashboard.</p>
+  <form id="fm" class="row g-3">
+    <div class="col-12"><label class="form-label">Name</label><input class="form-control" name="name" value="my-job"></div>
+    <div class="col-4"><label class="form-label">CPU cores</label><input class="form-control" type="number" name="cores" value="4" min="1" max="16"></div>
+    <div class="col-4"><label class="form-label">Runtime (h)</label><input class="form-control" type="number" step=".25" name="runtime" value="2" min=".25" max="12"></div>
+    <div class="col-4"><label class="form-label">CPU utilisation</label><input class="form-control" type="number" step=".05" name="util" value="0.3" min="0.05" max="1"></div>
+    <div class="col-6"><label class="form-label">Arrival (h)</label><input class="form-control" type="number" step=".25" name="arrival" value="9" min="0" max="47"></div>
+    <div class="col-6"><label class="form-label">Deadline (h)</label><input class="form-control" type="number" step=".25" name="deadline" value="24" min="1" max="90"></div>
+    <div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" name="flexible" id="fx" checked><label class="form-check-label" for="fx">May run outside Mumbai</label></div>
+    <div class="col-12"><button class="btn btn-g w-100">Add to next run</button><div id="msg" class="small mt-2"></div></div>
+  </form></div></section>
+
+<!-- DECISIONS -->
+<section id="dec" style="display:none"><div class="card p-3">
+  <div class="d-flex justify-content-between mb-2"><h6 class="mb-0">Scheduling decisions (logged in SQLite)</h6>
+  <select id="flt" class="form-select form-select-sm w-auto" onchange="decs()"></select></div>
+  <div class="tbl"><table class="table table-sm table-hover mb-0"><thead class="table-light" style="position:sticky;top:0"><tr><th>Job</th><th>VM</th><th>Region</th><th>Arrives (slot)</th><th>Starts (slot)</th><th>Run h</th><th>Deadline (slot)</th><th>Cost ₹</th><th>CO₂ g</th><th>Status</th></tr></thead><tbody id="db"></tbody></table></div></div></section>
+
+<!-- DATA -->
+{% include "lab.html" %}
+
+<section id="data" style="display:none"><div class="card p-4"><h5>What is real and what is assumed</h5>
+  <table class="table table-sm"><thead><tr><th></th><th>Item</th><th>Source / note</th></tr></thead><tbody>
+  <tr><td><span class="badge real">REAL</span></td><td>Job arrivals and runtimes</td><td>LCG grid job log, 188 k jobs, Nov–Dec 2005 (Parallel Workloads Archive; log by Hui Li). Jobs of 10 min–12 h are kept.</td></tr>
+  <tr><td><span class="badge real">REAL</span></td><td>CPU utilisation behaviour</td><td>PlanetLab CoMon traces (5-min samples) used by CloudSim; drives the energy model.</td></tr>
+  <tr><td><span class="badge real">REAL</span></td><td>Grid carbon intensity (annual mean)</td><td>Our World in Data energy dataset (Ember / Energy Institute), latest year, per country: India, Ireland, Sweden.</td></tr>
+  <tr><td><span class="badge real">REAL</span></td><td>Simulator</td><td>SimPy discrete-event engine; each VM's cores are a simpy.Container, and the schedule is executed and measured.</td></tr>
+  <tr><td><span class="badge assumed">ASSUMED</span></td><td>Hourly shape of carbon and price</td><td>±20 % / ±25 % daily cosine, evening peak at 20:00 local time. The Data Lab can replace the carbon shape with one derived from real grid data you upload; price stays assumed.</td></tr>
+  <tr><td><span class="badge assumed">ASSUMED</span></td><td>Electricity price per region</td><td>₹8 / ₹22 / ₹9 per kWh placeholders. Replace with the tariffs you can cite.</td></tr>
+  <tr><td><span class="badge assumed">ASSUMED</span></td><td>Deadlines</td><td>No public trace has deadlines: deadline = arrival + runtime + k × runtime.</td></tr>
+  <tr><td><span class="badge assumed">ASSUMED</span></td><td>Power model</td><td>37.5 W per core at peak, idle = 50 % of peak, linear in utilisation, no cooling overhead.</td></tr>
+  <tr><td><span class="badge assumed">ASSUMED</span></td><td>Data residency</td><td>Only the chosen share of jobs may run outside Mumbai; no transfer cost or latency is modelled.</td></tr>
+  <tr><td><span class="badge assumed">ASSUMED</span></td><td>VM pool</td><td>7 VMs of 4–16 cores across three regions. Memory is not modelled (the LCG log has no memory data).</td></tr>
+  </tbody></table>
+  <p class="small text-muted mb-0">Full details: DATA_SOURCES.md</p></div></section>
+</div>
+
+<script>
+const LABELS={{ labels|tojson }}, KINDS=Object.keys(LABELS).filter(k=>!/_home$|_now$/.test(k));
+const $=s=>document.querySelector(s), api=(u,o)=>fetch(u,o).then(r=>r.json());
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+let charts={};
+const draw=(id,cfg)=>{charts[id]&&charts[id].destroy();charts[id]=new Chart($(id),cfg)};
+const COL={perf_first:'#94a3b8',first_fit:'#cbd5e1',cost_only:'#f59e0b',carbon_only:'#3b82f6',weighted:'#16a34a'};
+document.querySelectorAll('#tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();
+  document.querySelectorAll('#tabs a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+  ['dash','exp','submit','dec','lab','data'].forEach(t=>$('#'+t).style.display=t==a.dataset.t?'':'none');
+  if(a.dataset.t=='exp')loadExp();if(a.dataset.t=='dec')decs();if(a.dataset.t=='lab')labInit();if(a.dataset.t=='dash')gridChart()});
+[['a','va'],['b','vb'],['g','vg'],['f','vf']].forEach(([i,v])=>$('#'+i).oninput=()=>$('#'+v).textContent=$('#'+i).value);
+$('#flt').innerHTML=KINDS.map(k=>`<option value="${k}" ${k=='weighted'?'selected':''}>${LABELS[k]}</option>`).join('');
+const pct=(a,b)=>a?((a-b)/a*100):0, f1=x=>(Math.round(x*10)/10).toFixed(1);
+function kpi(t,v,s,cls){return `<div class="col-lg-2 col-6"><div class="card p-3 kpi"><small>${t}</small><h3 class="${cls||''}">${v}</h3><small class="text-muted text-lowercase">${s||''}</small></div></div>`}
+function show(r){
+  $('#empty').style.display='none';$('#out').style.display='';const c=r.compare,b=c.first_fit,p=c.weighted;
+  const cr=pct(b.cost,p.cost),kr=pct(b.carbon_kg,p.carbon_kg);
+  $('#kpis').innerHTML=kpi('Jobs compared',p.common_jobs,r.n_jobs+' submitted')
+   +kpi('Cost (proposed)','₹'+f1(p.cost),'first-fit ₹'+f1(b.cost))+kpi('CO₂ (proposed)',f1(p.carbon_kg)+' kg','first-fit '+f1(b.carbon_kg)+' kg')
+   +kpi('Cost vs first-fit',(cr>=0?'−':'+')+f1(Math.abs(cr))+'%','negative = costs more',cr>=0?'good':'bad')
+   +kpi('CO₂ vs first-fit','−'+f1(kr)+'%','',kr>=0?'good':'bad')+kpi('Deadline misses',p.deadline_misses,'unschedulable: '+p.unschedulable);
+  const bar=(id,k)=>draw(id,{type:'bar',data:{labels:KINDS.map(x=>LABELS[x].split(' (')[0]),datasets:[{data:KINDS.map(x=>c[x][k]),backgroundColor:KINDS.map(x=>COL[x]),borderRadius:6}]},options:{plugins:{legend:{display:false}}}});
+  bar('#c1','cost');bar('#c2','carbon_kg');bar('#c3','avg_wait_h');
+  $('#cmpnote').textContent='– totals over the '+p.common_jobs+' jobs every scheduler completed';
+  $('#cmp').innerHTML='<thead><tr><th>Scheduler</th><th>Cost ₹</th><th>CO₂ kg</th><th>Avg wait h</th><th>Unschedulable jobs</th><th>Utilisation %</th><th>Core-hours by region</th></tr></thead>'+KINDS.map(k=>{const x=c[k];
+    return `<tr class="${k=='weighted'?'hl':''}"><td>${LABELS[k]}</td><td>${f1(x.cost)}</td><td>${x.carbon_kg.toFixed(2)}</td><td>${x.avg_wait_h.toFixed(2)}</td><td>${x.unschedulable}</td><td>${x.utilization_pct}</td><td class="small">${Object.entries(x.region_share_pct).map(([a,v])=>a.split(' ')[0]+' '+v+'%').join(', ')}</td></tr>`}).join('')}
+async function run(){const body={alpha:+$('#a').value,beta:+$('#b').value,gamma:+$('#g').value,flex:+$('#f').value/100,slack_k:+$('#k').value,seed:+$('#seed').value};
+  show(await post('/api/run',body))}
+const pm=v=>v?`${v[0].toFixed(1)} ± ${v[1].toFixed(1)}`:'–';
+function expTable(id,d){$(id).innerHTML='<thead><tr><th>Scheduler</th><th>Cost ₹</th><th>CO₂ kg</th><th>Cost change vs first-fit %</th><th>CO₂ change vs first-fit %</th><th>Avg wait h</th><th>Unschedulable</th></tr></thead>'
+  +KINDS.filter(k=>d[k]).map(k=>{const x=d[k];const cr=x.cost_red_vs_first_fit,kr=x.carbon_red_vs_first_fit;
+   return `<tr class="${k=='weighted'?'hl':''}"><td>${LABELS[k]}</td><td>${pm(x.cost)}</td><td>${pm(x.carbon_kg)}</td><td>${cr?(cr[0]>=0?'−':'+')+Math.abs(cr[0]).toFixed(1)+' ± '+cr[1].toFixed(1):'–'}</td><td>${kr?(kr[0]>=0?'−':'+')+Math.abs(kr[0]).toFixed(1)+' ± '+kr[1].toFixed(1):'–'}</td><td>${pm(x.avg_wait_h)}</td><td>${pm(x.unschedulable)}</td></tr>`}).join('')}
+async function loadExp(){const r=await api('/api/experiments');if(r.error){$('#expmsg').textContent=r.error;return}
+  $('#expstale').style.display=r.stale?'':'none';
+  $('#expmsg').style.display='none';$('#expbody').style.display='';
+  $('#expcfg').textContent=`– mean ± std over ${r.seeds} different 48 h windows of the real trace, ${r.config.n_jobs} jobs each, ${r.config.flex*100}% of jobs may leave the home region, deadline slack ${r.config.slack_k}× runtime`;
+  expTable('#t_main',r.main);expTable('#t_time',r.time_only);
+  const ks=Object.keys(r.slack_sweep).sort((a,b)=>a-b);
+  draw('#c5',{type:'line',data:{labels:ks.map(k=>k+'×'),datasets:[
+    {label:'CO₂ reduction %',data:ks.map(k=>r.slack_sweep[k].weighted.carbon_red_vs_first_fit[0]),borderColor:'#16a34a',tension:.3},
+    {label:'Cost reduction %',data:ks.map(k=>r.slack_sweep[k].weighted.cost_red_vs_first_fit[0]),borderColor:'#f59e0b',tension:.3}]},options:{scales:{x:{title:{display:true,text:'deadline slack (× runtime)'}}}}});
+  draw('#c6',{type:'scatter',data:{datasets:[{label:'weight sets (α,β,γ)',data:r.weight_sweep.map(x=>({x:x.cost[0],y:x.carbon_kg[0],w:x.w})),backgroundColor:'#16a34a',pointRadius:6}]},
+    options:{scales:{x:{title:{display:true,text:'cost ₹'}},y:{title:{display:true,text:'CO₂ kg'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'α,β,γ = '+c.raw.w.join(', ')+' → ₹'+c.raw.x+', '+c.raw.y+' kg'}}}}})}
+$('#fm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.flexible=!!d.flexible;
+  const r=await post('/api/submit',d);$('#msg').innerHTML=r.error?'<span class="text-danger">'+r.error+'</span>':'<span class="good">✔ Queued ('+r.queued+' custom job(s)). Press Run on the Dashboard.</span>'};
+async function decs(){const d=await api('/api/decisions?scheduler='+$('#flt').value);
+  $('#db').innerHTML=d.map(x=>`<tr><td>${x.job}</td><td>${x.vm||'–'}</td><td>${x.region||'–'}</td><td>${x.arrival}</td><td>${x.start??'–'}</td><td>${x.runtime_h}</td><td>${x.deadline}</td><td>${x.cost!=null?x.cost.toFixed(2):'–'}</td><td>${x.carbon_g!=null?x.carbon_g.toFixed(0):'–'}</td><td><span class="badge ${x.status=='done'?'real':'bg-danger'}">${x.status}</span></td></tr>`).join('')}
+function gridChart(){api('/api/grid').then(r=>{const col={'Mumbai (India)':'#f59e0b','Dublin (Ireland)':'#3b82f6','Stockholm (Sweden)':'#16a34a'};
+  draw('#c4',{type:'line',data:{labels:[...Array(48).keys()],datasets:Object.keys(r.carbon).map(k=>({label:k+' – annual '+r.regions[k].annual_gco2+' ('+r.regions[k].year+')',data:r.carbon[k],borderColor:col[k],tension:.4,pointRadius:0}))},options:{scales:{y:{title:{display:true,text:'gCO₂/kWh'}},x:{title:{display:true,text:'hour (UTC)'}}}}});
+  const p=Object.keys(r.profiles||{});$('#gridnote').textContent=p.length?'annual mean is real (Ember/OWID); '+p.join(', ')+' hourly shape is derived from your uploaded grid data (Data Lab), other regions assumed':'annual mean is real (Ember/OWID); hourly shape is an assumption'})}
+gridChart();
+</script>
+<script src="{{ url_for('static', filename='lab.js') }}"></script></body></html>
